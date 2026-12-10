@@ -1,15 +1,15 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity fejlidentifikation is
+entity error_identification is
     Port (
         fault_flags       : in  STD_LOGIC_VECTOR(3 downto 0);
         measurement_valid : in  STD_LOGIC;
         fault_type        : out STD_LOGIC_VECTOR(2 downto 0)
     );
-end fejlidentifikation;
+end error_identification;
 
-architecture Behavioral of fejlidentifikation is
+architecture Behavioral of error_identification is
 
 begin
 

@@ -3,10 +3,10 @@
 proc set_div_mcp {src dst} {
 
     set from_regs [get_cells -quiet -hierarchical -filter \
-        "REF_NAME =~ FD* && NAME =~ *Beregninger_inst/${src}_reg*"]
+        "REF_NAME =~ FD* && NAME =~ *Calculations_inst/${src}_reg*"]
 
     set to_regs [get_cells -quiet -hierarchical -filter \
-        "REF_NAME =~ FD* && NAME =~ *Beregninger_inst/${dst}_reg*"]
+        "REF_NAME =~ FD* && NAME =~ *Calculations_inst/${dst}_reg*"]
 
     if {[llength $from_regs] == 0 ||
         [llength $to_regs] == 0} {

@@ -3,7 +3,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use IEEE.FIXED_PKG.ALL;
 
-entity uart_results is
+entity uart is
     Port (
         sysclk         : in  STD_LOGIC;
         result_ready   : in  STD_LOGIC;
@@ -17,9 +17,9 @@ entity uart_results is
         fault_type     : in  STD_LOGIC_VECTOR(2 downto 0);
         uart_tx        : out STD_LOGIC
     );
-end uart_results;
+end uart;
 
-architecture Behavioral of uart_results is
+architecture Behavioral of uart is
 
     constant CLK_HZ : integer := 12_000_000;
     constant BAUD   : integer := 115200;

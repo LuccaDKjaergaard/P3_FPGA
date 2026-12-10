@@ -3,7 +3,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use IEEE.FIXED_PKG.ALL;
 
-entity beregninger is
+entity calculations is
     Port (
         sysclk       : in STD_LOGIC;
         value_ready  : in STD_LOGIC;
@@ -16,9 +16,9 @@ entity beregninger is
         Kurtosis     : out ufixed(12 downto -8);
         result_ready : out STD_LOGIC
     );
-end beregninger;
+end calculations;
 
-architecture Behavioral of beregninger is
+architecture Behavioral of calculations is
 
     constant NUM_SAMPLES : integer := 40000;
 

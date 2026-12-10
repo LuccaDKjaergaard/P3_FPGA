@@ -4,7 +4,7 @@ use IEEE.NUMERIC_STD.ALL;
 use IEEE.FIXED_PKG.ALL;
 use work.threshold.ALL;
 
-entity xadc_top is
+entity top is
     Port (
         sysclk      : in    STD_LOGIC;
         xadc_p      : in    STD_LOGIC;
@@ -14,9 +14,9 @@ entity xadc_top is
         sda         : inout STD_LOGIC;
         uart_tx     : out   STD_LOGIC
     );
-end xadc_top;
+end top;
 
-architecture Behavioral of xadc_top is
+architecture Behavioral of top is
 
     -- Outputs from adc.vhd
     signal adc_value   : STD_LOGIC_VECTOR(11 downto 0);
@@ -72,7 +72,7 @@ begin
     ----------------------------------------
     -- Calculation module
     ----------------------------------------
-    Beregninger_inst : entity work.beregninger
+    Calculations_inst : entity work.calculations
         port map (
             sysclk       => sysclk,
             value_ready  => value_ready,
@@ -104,7 +104,7 @@ begin
     ----------------------------------------
     -- UART module
     ----------------------------------------
-    UART_inst : entity work.uart_results
+    UART_inst : entity work.uart
         port map (
             sysclk         => sysclk,
             result_ready   => uart_result_ready,
@@ -120,7 +120,7 @@ begin
     ----------------------------------------
     -- OLED display module
     ----------------------------------------
-    OLED_inst : entity work.oled_top
+    OLED_inst : entity work.oled
         generic map (
             CLK_HZ     => 12_000_000,
             I2C_ADDR   => "0111100",
@@ -194,7 +194,7 @@ begin
     ----------------------------------------
     -- Fault identification module
     ----------------------------------------
-    Fejlidentifikation_inst : entity work.fejlidentifikation
+    ErrorIdentification_inst : entity work.error_identification
         port map (
             fault_flags       => fault_flags,
             measurement_valid => measurement_valid,

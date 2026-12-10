@@ -3,7 +3,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.symbols_pkg.ALL;
 
-entity oled_top is
+entity oled is
 
     generic (
         CLK_HZ     : integer := 12_000_000;
@@ -22,9 +22,9 @@ entity oled_top is
         sda        : inout STD_LOGIC
     );
 
-end oled_top;
+end oled;
 
-architecture rtl of oled_top is
+architecture rtl of oled is
 
     ----------------------------------------
     -- Display ROM
