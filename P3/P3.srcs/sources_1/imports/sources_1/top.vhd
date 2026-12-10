@@ -6,13 +6,12 @@ use work.threshold.ALL;
 
 entity top is
     Port (
-        sysclk      : in    STD_LOGIC;
-        xadc_p      : in    STD_LOGIC;
-        xadc_n      : in    STD_LOGIC;
-        motor_fault : out   STD_LOGIC := '0';
-        scl         : inout STD_LOGIC;
-        sda         : inout STD_LOGIC;
-        uart_tx     : out   STD_LOGIC
+        sysclk  : in STD_LOGIC;
+        xadc_p  : in STD_LOGIC;
+        xadc_n  : in STD_LOGIC;
+        scl     : inout STD_LOGIC;
+        sda     : inout STD_LOGIC;
+        uart_tx : out STD_LOGIC
     );
 end top;
 
@@ -22,8 +21,8 @@ architecture Behavioral of top is
     signal adc_value   : STD_LOGIC_VECTOR(11 downto 0);
     signal value_ready : STD_LOGIC;
 
-    -- Outputs from beregninger.vhd
-    -- All values have 8 fractional bits
+    -- Outputs from calculations.vhd
+    -- -8 means 8 decimals with resolution down to ~0,004
     signal mean_value     : ufixed(11 downto -8);
     signal variance_value : ufixed(23 downto -8);
     signal crest2_value   : ufixed(12 downto -8);
@@ -33,11 +32,10 @@ architecture Behavioral of top is
 
     -- Individual fault flags
     -- Bit 0 = Mean
-    -- Bit 1 = Crest2
+    -- Bit 1 = Crest^2
     -- Bit 2 = MSD
     -- Bit 3 = Kurtosis
-    signal fault_flags : STD_LOGIC_VECTOR(3 downto 0)
-        := (others => '0');
+    signal fault_flags : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
 
     -- Display signals
     signal pin_ok     : STD_LOGIC := '0';
@@ -57,9 +55,7 @@ architecture Behavioral of top is
 
 begin
 
-    ----------------------------------------
-    -- ADC module
-    ----------------------------------------
+    -- ADC module:
     ADC_inst : entity work.adc
         port map (
             sysclk      => sysclk,
@@ -69,9 +65,7 @@ begin
             value_ready => value_ready
         );
 
-    ----------------------------------------
-    -- Calculation module
-    ----------------------------------------
+    -- Calculation module:
     Calculations_inst : entity work.calculations
         port map (
             sysclk       => sysclk,
@@ -85,25 +79,15 @@ begin
             result_ready => result_ready
         );
 
-    ----------------------------------------
-    -- Delay UART result_ready
-    -- Allows fault identification to update
-    -- before UART stores the results
-    ----------------------------------------
+    -- Tell UART the results are ready:
     process(sysclk)
     begin
-
         if rising_edge(sysclk) then
-
             uart_result_ready <= result_ready;
-
         end if;
-
     end process;
 
-    ----------------------------------------
-    -- UART module
-    ----------------------------------------
+    -- UART module:
     UART_inst : entity work.uart
         port map (
             sysclk         => sysclk,
@@ -117,16 +101,14 @@ begin
             uart_tx        => uart_tx
         );
 
-    ----------------------------------------
-    -- OLED display module
-    ----------------------------------------
+    -- OLED display module:
     OLED_inst : entity work.oled
-        generic map (
+        generic map ( -- generic because it configures values
             CLK_HZ     => 12_000_000,
             I2C_ADDR   => "0111100",
             COL_OFFSET => 0
         )
-        port map (
+        port map ( -- port because it connects to signals
             clk        => sysclk,
             pin_ok     => pin_ok,
             pin_motor  => pin_motor,
@@ -135,65 +117,50 @@ begin
             scl        => scl,
             sda        => sda
         );
-    ----------------------------------------
-    -- Threshold comparisons
-    ----------------------------------------
+    
+    -- Threshold comparisons:
     process(sysclk)
-
         variable faults : STD_LOGIC_VECTOR(3 downto 0);
-
     begin
-
         if rising_edge(sysclk) then
-
             if result_ready = '1' then
-
-                faults := (others => '0');
+                faults := (others => '0'); -- start with no faults
 
                 -- Check for valid measurement
-                -- Variance below 50 indicates
-                -- missing signal or background noise
-                if unsigned(to_slv(variance_value)) < T_VARIANCE_LOW then
-
+                -- Variance below 50 indicates missing signal or background noise
+                if unsigned(to_slv(variance_value)) < T_VARIANCE_LOW then -- if variance too low
                     measurement_valid <= '0';
-
-                else
-
+                else -- if variance not too low
                     measurement_valid <= '1';
-
-                    -- Mean
+                    
+                    -- Check mean:
                     if unsigned(to_slv(mean_value)) > T_MEAN then
                         faults(0) := '1';
                     end if;
 
-                    -- Crest Factor squared
+                    -- Check crest factor squared:
                     if unsigned(to_slv(crest2_value)) > T_CREST2 then
                         faults(1) := '1';
                     end if;
 
-                    -- MSD
+                    -- Check MSD:
                     if unsigned(to_slv(msd_value)) > T_MSD then
                         faults(2) := '1';
                     end if;
 
-                    -- Kurtosis
+                    -- Check kurtosis:
                     if unsigned(to_slv(kurtosis_value)) > T_KURTOSIS then
                         faults(3) := '1';
                     end if;
-
                 end if;
 
                 fault_flags <= faults;
 
             end if;
-
         end if;
-
     end process;
 
-    ----------------------------------------
-    -- Fault identification module
-    ----------------------------------------
+    -- Fault identification module:
     ErrorIdentification_inst : entity work.error_identification
         port map (
             fault_flags       => fault_flags,
@@ -201,37 +168,15 @@ begin
             fault_type        => fault_type
         );
 
-    ----------------------------------------
-    -- Motor fault detection
-    -- A single exceeded threshold is enough
-    -- Requires a valid measurement
-    ----------------------------------------
-    motor_fault_int <= '1'
-        when fault_flags /= "0000" and
-             measurement_valid = '1'
+    -- Motor fault detection:
+    motor_fault_int <= '1' when fault_flags /= "0000" and measurement_valid = '1'
         else '0';
 
-    ----------------------------------------
-    -- Sensor / measurement fault detection
-    ----------------------------------------
-    sensor_fault <= not measurement_valid;
+    sensor_fault <= not measurement_valid; -- Sensor/measurement fault detection
 
-    ----------------------------------------
-    -- Physical LED output
-    ----------------------------------------
-    motor_fault <= motor_fault_int;
-
-    ----------------------------------------
-    -- OLED display status
-    ----------------------------------------
-    pin_ok <= measurement_valid and
-              not motor_fault_int and
-              not sensor_fault;
-
-    pin_motor <= measurement_valid and
-                 motor_fault_int and
-                 not sensor_fault;
-
+    -- OLED display status:
+    pin_ok <= measurement_valid and not motor_fault_int and not sensor_fault;
+    pin_motor <= measurement_valid and motor_fault_int and not sensor_fault;
     pin_sensor <= sensor_fault;
 
 end Behavioral;

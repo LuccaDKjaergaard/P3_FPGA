@@ -15,40 +15,22 @@ begin
 
     process(fault_flags, measurement_valid)
     begin
-
-        if measurement_valid = '0' then
-
-            -- Invalid measurement
+        if measurement_valid = '0' then -- if measurement is invalid
             fault_type <= "101";
-
         else
-
             case fault_flags is
-
-                -- Healthy motor
-                when "0000" =>
+                when "0000" => -- healthy motor
                     fault_type <= "000";
-
-                -- Stator fault
-                when "0001" =>
-                    fault_type <= "011";
-
-                -- Brush fault
-                when "0010" =>
+                when "0001" => -- stator fault
+                    fault_type <= "011";    
+                when "0010" => -- brush fault
                     fault_type <= "001";
-
-                -- Misalignment
-                when "1101" | "1111" =>
+                when "1101" | "1111" => -- misalignment
                     fault_type <= "010";
-
-                -- Unknown motor fault
-                when others =>
+                when others => -- unknown motor fault
                     fault_type <= "100";
-
             end case;
-
         end if;
-
     end process;
-
+    
 end Behavioral;

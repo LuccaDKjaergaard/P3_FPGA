@@ -13,6 +13,7 @@ end adc;
 
 architecture Behavioral of adc is
 
+    -- XADC initialisation:
     component xadc_wiz_0
         Port (
             daddr_in : in  STD_LOGIC_VECTOR(6 downto 0);
@@ -31,13 +32,13 @@ architecture Behavioral of adc is
         );
     end component;
 
-    -- XADC signals
+    -- XADC signals:
     signal eoc, data_ready : STD_LOGIC;
     signal xadc_data : STD_LOGIC_VECTOR(15 downto 0);
 
 begin
 
-    -- XADC: VAUX4, DRP read on EOC
+    -- Connect to XADC:
     XADC_inst : xadc_wiz_0
         port map (
             dclk_in  => sysclk,
@@ -46,16 +47,16 @@ begin
             di_in    => (others => '0'),
             dwe_in   => '0',
             reset_in => '0',
-            vauxp4   => xadc_p,
-            vauxn4   => xadc_n,
+            vauxp4   => xadc_p, -- analog pin 15
+            vauxn4   => xadc_n, -- analog pin 15
             vp_in    => '0',
             vn_in    => '0',
             do_out   => xadc_data,
             drdy_out => data_ready,
-            eoc_out  => eoc
+            eoc_out  => eoc -- end of conversion
         );
 
-    -- Register ADC sample and its valid signal together.
+    -- Copy XADC readout to signal adc_value
     process(sysclk)
     begin
         if rising_edge(sysclk) then
