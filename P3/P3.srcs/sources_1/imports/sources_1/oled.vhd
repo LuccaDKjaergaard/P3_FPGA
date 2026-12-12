@@ -213,9 +213,12 @@ begin
                 case eng is 
                     when E_START => -- I2C start condition
                         case ph is
-                            when 0 => sda_o <= '1';
-                            when 1 => scl_o <= '1';
-                            when 2 => sda_o <= '0';
+                            when 0 =>
+                                sda_o <= '1';
+                            when 1 =>
+                                scl_o <= '1';
+                            when 2 =>
+                                sda_o <= '0';
                             when others =>
                                 scl_o <= '0';
                                 eng <= E_IDLE;
@@ -223,10 +226,14 @@ begin
                     
                     when E_STOP => -- I2C stop condition
                         case ph is
-                            when 0 => sda_o <= '0';
-                            when 1 => scl_o <= '1';
-                            when 2 => sda_o <= '1';
-                            when others => eng <= E_IDLE;
+                            when 0 =>
+                                sda_o <= '0';
+                            when 1 =>
+                                scl_o <= '1';
+                            when 2 =>
+                                sda_o <= '1';
+                            when others =>
+                                eng <= E_IDLE;
                         end case;
                     
                     when E_BYTE => -- transmit I2C byte
@@ -238,8 +245,10 @@ begin
                                 else
                                     sda_o <= '1'; -- ACK slot
                                 end if;
-                            when 1 => scl_o <= '1';
-                            when 2 => null;
+                            when 1 =>
+                                scl_o <= '1';
+                            when 2 =>
+                                null;
                             when others =>
                                 scl_o <= '0';
                                 sh <= sh(6 downto 0) & '0';

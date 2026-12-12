@@ -56,14 +56,13 @@ begin
             eoc_out  => eoc -- end of conversion
         );
 
-    -- Copy XADC readout to signal adc_value
     process(sysclk)
     begin
         if rising_edge(sysclk) then
-            value_ready <= data_ready;
+            value_ready <= data_ready; -- update global flag
 
             if data_ready = '1' then
-                adc_value <= xadc_data(15 downto 4);
+                adc_value <= xadc_data(15 downto 4); -- copy XADC readout to global signal
             end if;
         end if;
     end process;
