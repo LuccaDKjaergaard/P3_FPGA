@@ -104,7 +104,7 @@ begin
     MSD <= msd_value;
     Kurtosis <= kurtosis_value;
 
-    result_ready <= '1' when state = DONE else '0'; -- determined by FSM
+    result_ready <= '1' when state = DONE else '0'; -- high for 1 clk-cycle
 
     -- Isolate AC (by removing DC):
     adc_ac <= resize(to_sfixed(adc_sample) - to_sfixed(mean_value), 12, -8);

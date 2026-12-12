@@ -17,18 +17,20 @@ end top;
 
 architecture Behavioral of top is
 
-    -- Outputs from adc.vhd
+    -- Signals to connect outputs from adc.vhd with inputs to calculations.vhd:
     signal adc_value   : STD_LOGIC_VECTOR(11 downto 0);
     signal value_ready : STD_LOGIC;
 
-    -- Outputs from calculations.vhd
+    -- Signals to connect outputs from calculations.vhd with inputs to uart.vhd
     -- -8 means 8 decimals with resolution down to ~0,004
     signal mean_value     : ufixed(11 downto -8);
     signal variance_value : ufixed(23 downto -8);
     signal crest2_value   : ufixed(12 downto -8);
     signal msd_value      : ufixed(23 downto -8);
     signal kurtosis_value : ufixed(12 downto -8);
-    signal result_ready   : STD_LOGIC;
+    
+    signal result_ready : STD_LOGIC; -- flag from calculations.vhd
+    signal uart_result_ready : STD_LOGIC := '0'; -- delayed result_ready for UART
 
     -- Individual fault flags
     -- Bit 0 = Mean
@@ -37,21 +39,17 @@ architecture Behavioral of top is
     -- Bit 3 = Kurtosis
     signal fault_flags : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
 
-    -- Display signals
+    -- Display signals:
     signal pin_ok     : STD_LOGIC := '0';
     signal pin_motor  : STD_LOGIC := '0';
     signal pin_sensor : STD_LOGIC := '0';
 
-    -- Status signals
+    -- Status signals:
     signal measurement_valid : STD_LOGIC := '0';
     signal motor_fault_int   : STD_LOGIC := '0';
     signal sensor_fault      : STD_LOGIC := '0';
 
-    -- Identified fault type
-    signal fault_type : STD_LOGIC_VECTOR(2 downto 0);
-
-    -- Delayed result_ready for UART
-    signal uart_result_ready : STD_LOGIC := '0';
+    signal fault_type : STD_LOGIC_VECTOR(2 downto 0); -- connects error_identification.vhd to oled.vhd and uart.vhd
 
 begin
 
@@ -76,7 +74,7 @@ begin
             Crest2       => crest2_value,
             MSD          => msd_value,
             Kurtosis     => kurtosis_value,
-            result_ready => result_ready
+            result_ready => result_ready -- high for 1 clk-cycle
         );
 
     -- Tell UART the results are ready:
