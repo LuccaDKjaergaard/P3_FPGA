@@ -13,7 +13,7 @@ entity uart is
         msd_value      : in  ufixed(23 downto -8); -- from calculations.vhd
         kurtosis_value : in  ufixed(12 downto -8); -- from calculations.vhd
         fault_type     : in  STD_LOGIC_VECTOR(2 downto 0); -- from errorIdentification.vhd
-        uart_tx        : out STD_LOGIC
+        uart_tx        : out STD_LOGIC := '1'
     );
 end uart;
 
@@ -37,22 +37,22 @@ architecture Behavioral of uart is
     signal bit_index : integer range 0 to 9 := 0;
 
     -- 40 hex characters, 1 fault type character, 5 commas and CR/LF = 48
-    signal char_index : integer range 0 to 47 := 0;
+    constant NUM_CHAR : integer := 48;
+    signal char_index : integer range 0 to NUM_CHAR - 1 := 0;
 
     signal ready_previous : STD_LOGIC := '0';
 
-    -- Convert a 4-bit hex value to ASCII:
-    function hex_to_ascii(
-        nibble : STD_LOGIC_VECTOR(3 downto 0)
-    ) return STD_LOGIC_VECTOR is variable n : integer range 0 to 15;
-
+    -- Convert a 4-bit number to an 8-bit ASCII value (representing the input in hex):
+    function nibble_to_ascii(nibble : STD_LOGIC_VECTOR(3 downto 0))
+    return STD_LOGIC_VECTOR is
+        variable n : unsigned(7 downto 0);
     begin
-        n := to_integer(unsigned(nibble));
+        n := resize(unsigned(nibble), 8);
         
         if n < 10 then
-            return STD_LOGIC_VECTOR(to_unsigned(48 + n, 8)); -- "0" is 48 in ASCII
-        else
-            return STD_LOGIC_VECTOR(to_unsigned(55 + n, 8));
+            return STD_LOGIC_VECTOR(48 + n); -- "0" is 48 in ASCII
+        else -- n >= 10
+            return STD_LOGIC_VECTOR(55 + n); -- 10 is "A" in hex is 65 in ASCII
         end if;
     end function;
 
@@ -76,12 +76,12 @@ begin
                     if result_ready = '1' and ready_previous = '0' then -- only triggers when going from idle to ready
                         data_buffer <= -- load calculated results and fault type
                             -- slv = standard_logic_vector
-                            std_logic_vector(resize(unsigned(to_slv(mean_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(variance_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(crest2_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(msd_value)),32)) &
-                            std_logic_vector(resize(unsigned(to_slv(kurtosis_value)), 32)) &
-                            ('0' & fault_type);
+                            std_logic_vector(resize(unsigned(to_slv(mean_value)), 32)) &     -- 32 bit sent as 8 nibbles (4 bit) 
+                            std_logic_vector(resize(unsigned(to_slv(variance_value)), 32)) & -- 32 bit sent as 8 nibbles (4 bit)
+                            std_logic_vector(resize(unsigned(to_slv(crest2_value)), 32)) &   -- 32 bit sent as 8 nibbles (4 bit)
+                            std_logic_vector(resize(unsigned(to_slv(msd_value)), 32)) &      -- 32 bit sent as 8 nibbles (4 bit)
+                            std_logic_vector(resize(unsigned(to_slv(kurtosis_value)), 32)) & -- 32 bit sent as 8 nibbles (4 bit)
+                            ('0' & fault_type); -- 4 bit
 
                         state <= LOAD_BYTE; -- next state
                     end if;
@@ -91,34 +91,36 @@ begin
                     case char_index is
                         when 8 | 17 | 26 | 35 | 44 =>
                             byte_to_send := x"2C"; -- comma between results
-                        when 46 =>
+                        when NUM_CHAR - 2 =>
                             byte_to_send := x"0D"; -- carriage return
-                        when 47 =>
+                        when NUM_CHAR - 1 =>
                             byte_to_send := x"0A"; -- line feed
                         when others =>
-                            byte_to_send := hex_to_ascii(data_buffer(163 downto 160)); -- push next 4 bits
+                            -- Push next nibble (4 bits):
+                            -- (data_buffer is read from left to right)
+                            byte_to_send := nibble_to_ascii(data_buffer(163 downto 160));
                             data_buffer <= data_buffer(159 downto 0) & "0000";
                     end case;
 
                     tx_buffer <= '1' & byte_to_send & '0'; -- stop bit, data bits, start bit
 
+                    bit_index  <= 0;
                     baud_counter <= 0;
                     state <= SEND_BYTE; -- next state
 
                 -- Transmit UART frame:
                 when SEND_BYTE =>
-                    if baud_counter = CLKS_PER_BIT - 1 then -- is it time to sent the next character?
+                    if baud_counter = CLKS_PER_BIT - 1 then -- is it time to send the next character?
                         baud_counter <= 0;
 
                         if bit_index = 9 then -- if all bits are sent
-                            if char_index = 47 then -- if all characters have been sent
+                            if char_index = NUM_CHAR - 1 then -- if all characters have been sent
                                 -- Go back to waiting:
                                 char_index <= 0;
                                 state <= IDLE;
                             else -- if not all characters have been sent
                                 -- Go to the next character:
                                 char_index <= char_index + 1;
-                                bit_index  <= 0;
                                 state <= LOAD_BYTE;
                             end if;
                         else -- if not all bits are sent
