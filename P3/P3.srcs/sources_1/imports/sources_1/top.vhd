@@ -77,14 +77,6 @@ begin
             result_ready => result_ready -- high for 1 clk-cycle
         );
 
-    -- Tell UART the results are ready:
-    process(sysclk)
-    begin
-        if rising_edge(sysclk) then
-            uart_result_ready <= result_ready;
-        end if;
-    end process;
-
     -- UART module:
     UART_inst : entity work.uart
         port map (
@@ -116,15 +108,16 @@ begin
             sda        => sda
         );
     
-    -- Threshold comparisons:
+    -- Do all threshold comparisons in the same CLK-cycle +
+    -- Delay signal_ready so all needed values are ready when UART recieves the flag:
     process(sysclk)
         variable faults : STD_LOGIC_VECTOR(3 downto 0);
     begin
         if rising_edge(sysclk) then
-            if result_ready = '1' then
+            if result_ready = '1' then -- during DONE-state in calculations.vhd
                 faults := (others => '0'); -- start with no faults
 
-                -- Check for valid measurement
+                -- Check for valid measurements:
                 -- Variance below 50 indicates missing signal or background noise
                 if unsigned(to_slv(variance_value)) < T_VARIANCE_LOW then -- if variance too low
                     measurement_valid <= '0';
@@ -155,8 +148,18 @@ begin
                 fault_flags <= faults;
 
             end if;
+            
+            uart_result_ready <= result_ready; -- tell UART all results are ready
         end if;
     end process;
+
+    -- Tell UART all results are ready:
+--    process(sysclk)
+--    begin
+--        if rising_edge(sysclk) then
+--            uart_result_ready <= result_ready;
+--        end if;
+--    end process;
 
     -- Fault identification module:
     ErrorIdentification_inst : entity work.error_identification
