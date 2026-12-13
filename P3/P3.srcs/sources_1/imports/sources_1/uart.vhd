@@ -107,7 +107,7 @@ begin
 
                 -- Transmit UART buffer:
                 when SEND_BYTE =>
-                    if baud_counter = CLKS_PER_BIT - 1 then -- is it time to send the next character?
+                    if baud_counter = CLKS_PER_BIT - 1 then -- is it time to send?
                         baud_counter <= 0;
 
                         if bit_index = 9 then -- if all bits are sent
