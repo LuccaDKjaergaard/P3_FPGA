@@ -249,6 +249,7 @@ begin
                 when DONE =>
                     i <= 0;
 
+                    -- Reset variables used for calculations:
                     adc_sum <= (others => '0');
                     sum_squared <= (others => '0');
                     max_squared <= (others => '0');

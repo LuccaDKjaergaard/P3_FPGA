@@ -6,13 +6,13 @@ use IEEE.FIXED_PKG.ALL;
 entity uart is
     Port (
         sysclk         : in  STD_LOGIC;
-        result_ready   : in  STD_LOGIC;
-        mean_value     : in  ufixed(11 downto -8);
-        variance_value : in  ufixed(23 downto -8);
-        crest2_value   : in  ufixed(12 downto -8);
-        msd_value      : in  ufixed(23 downto -8);
-        kurtosis_value : in  ufixed(12 downto -8);
-        fault_type     : in  STD_LOGIC_VECTOR(2 downto 0);
+        result_ready   : in  STD_LOGIC; -- delayed 1 CLK-cycle to wait for fault_type
+        mean_value     : in  ufixed(11 downto -8); -- from calculations.vhd
+        variance_value : in  ufixed(23 downto -8); -- from calculations.vhd
+        crest2_value   : in  ufixed(12 downto -8); -- from calculations.vhd
+        msd_value      : in  ufixed(23 downto -8); -- from calculations.vhd
+        kurtosis_value : in  ufixed(12 downto -8); -- from calculations.vhd
+        fault_type     : in  STD_LOGIC_VECTOR(2 downto 0); -- from errorIdentification.vhd
         uart_tx        : out STD_LOGIC
     );
 end uart;
@@ -50,9 +50,9 @@ architecture Behavioral of uart is
         n := to_integer(unsigned(nibble));
         
         if n < 10 then
-            return std_logic_vector(to_unsigned(48 + n, 8));
+            return STD_LOGIC_VECTOR(to_unsigned(48 + n, 8)); -- "0" is 48 in ASCII
         else
-            return std_logic_vector(to_unsigned(55 + n, 8));
+            return STD_LOGIC_VECTOR(to_unsigned(55 + n, 8));
         end if;
     end function;
 
@@ -90,10 +90,14 @@ begin
                 -- Prepare next ASCII character
                 when LOAD_BYTE =>
                     case char_index is
-                        when 8 | 17 | 26 | 35 | 44 => byte_value := x"2C"; -- comma between results
-                        when 46 => byte_value := x"0D"; -- carriage return
-                        when 47 => byte_value := x"0A"; -- line feed
-                        when others => byte_value := hex_to_ascii(data_buffer(163 downto 160)); -- hexadecimal character including fault type
+                        when 8 | 17 | 26 | 35 | 44 =>
+                            byte_value := x"2C"; -- comma between results
+                        when 46 =>
+                            byte_value := x"0D"; -- carriage return
+                        when 47 =>
+                            byte_value := x"0A"; -- line feed
+                        when others =>
+                            byte_value := hex_to_ascii(data_buffer(163 downto 160)); -- hexadecimal character including fault type
                             data_buffer <= data_buffer(159 downto 0) & "0000";
                     end case;
 
