@@ -130,14 +130,13 @@ begin
                 -- Store and sum 40000 samples:
                 when COLLECT =>
                     if value_ready = '1' then
+                        previous_sample <= unsigned(adc_value); -- used for MSD
                         adc_buffer(i) <= to_ufixed(adc_value, 11, 0); -- read adc value to buffer
                         adc_sum <= adc_sum + resize(unsigned(adc_value), 28); -- accumulate adc sum
 
                         if i > 0 then
                             msd_sum <= msd_sum + resize(unsigned(diff_squared), 40); -- accumulate MSD sum
                         end if;
-
-                        previous_sample <= unsigned(adc_value); -- used for MSD
 
                         if i = NUM_SAMPLES - 1 then -- if all samples have been read
                             i <= 0;
@@ -164,7 +163,6 @@ begin
 
                 -- Accumulate statistical parameters:
                 when ACCUMULATE =>
-
                     -- Sum squared samples (Variance)
                     sum_squared <= resize(sum_squared + adc_squared, 39, -16);
 

@@ -127,12 +127,13 @@ begin
     -- 101 = Sensor fault
     process(stable)
     begin
-        if stable(5) = '1' or stable(5 downto 3) = "000" then sel <= "101"; -- sensor fault has highest priority
+        if stable(5) = '1' or stable(5 downto 3) = "000" then
+            sel <= "101"; -- sensor fault has highest priority
         elsif stable(4) = '1' then -- motor fault
             case stable(2 downto 0) is
                 when "001" | "010" | "011" | "100" =>
                     sel <= stable(2 downto 0);
-                when others =>
+                when others => -- unknown fault
                     sel <= "100";
             end case;
         else -- healthy motor

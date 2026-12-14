@@ -13,7 +13,7 @@ entity uart is
         crest2_value   : in  ufixed(12 downto -8); 
         msd_value      : in  ufixed(23 downto -8); 
         kurtosis_value : in  ufixed(12 downto -8); 
-        fault_type     : in  STD_LOGIC_VECTOR(2 downto 0); -- from errorIdentification.vhd
+        fault_type     : in  STD_LOGIC_VECTOR(2 downto 0); -- from error_identification.vhd
         uart_tx        : out STD_LOGIC := '1'
     );
 end uart;
@@ -112,20 +112,17 @@ begin
 
                         if bit_index = 9 then -- if all bits are sent
                             if char_index = NUM_CHAR - 1 then -- if all characters have been sent
-                                -- Go back to waiting:
                                 char_index <= 0;
-                                state <= IDLE;
+                                state <= IDLE; -- go back to waiting
                             else -- if not all characters have been sent
                                 -- Go to the next character:
                                 char_index <= char_index + 1;
                                 state <= LOAD_BYTE;
                             end if;
                         else -- if not all bits are sent
-                            -- Push bits forward in buffer:
-                            tx_buffer <= '1' & tx_buffer(9 downto 1);
+                            tx_buffer <= '1' & tx_buffer(9 downto 1); -- shift buffer forward
                             bit_index <= bit_index + 1;
                         end if;
-
                     else -- if baud_counter hasn't reached max:
                         baud_counter <= baud_counter + 1;
                     end if;
