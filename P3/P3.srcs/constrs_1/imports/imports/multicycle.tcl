@@ -10,14 +10,14 @@ proc set_div_mcp {src dst} {
         error "Missing registers: $src -> $dst"
     }
 
-    set to_pins [get_pins -of_objects $to_regs \ -filter {REF_PIN_NAME == D}]
+    set to_pins [get_pins -of_objects $to_regs -filter {REF_PIN_NAME == D}]
 
     if {[llength $to_pins] == 0} {
         error "Missing data pins: $dst"
     }
 
-    set_multicycle_path 10 -setup \ -from $from_regs -to $to_pins
-    set_multicycle_path 9 -hold \ -from $from_regs -to $to_pins
+    set_multicycle_path 10 -setup -from $from_regs -to $to_pins
+    set_multicycle_path 9 -hold -from $from_regs -to $to_pins
 }
 
 set_div_mcp adc_sum mean_value # mean
