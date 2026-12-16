@@ -1,0 +1,547 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 08-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec 16 10:33:54 2026
+# Process ID         : 119056
+# Current directory  : C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.runs/synth_1
+# Command line       : vivado.exe -log top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top.tcl
+# Log file           : C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.runs/synth_1/top.vds
+# Journal file       : C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.runs/synth_1\vivado.jou
+# Running On         : Nitro_14
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 8645HS w/ Radeon 760M Graphics
+# CPU Frequency      : 4292 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16437 MB
+# Swap memory        : 19327 MB
+# Total Virtual      : 35765 MB
+# Available Virtual  : 8925 MB
+#-----------------------------------------------------------
+source top.tcl -notrace
+create_project: Time (s): cpu = 00:00:14 ; elapsed = 00:00:10 . Memory (MB): peak = 584.188 ; gain = 267.961
+Command: synth_design -top top -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 110028
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1361.707 ; gain = 577.953
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'top' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/top.vhd:18]
+INFO: [Synth 8-638] synthesizing module 'adc' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:14]
+WARNING: [Synth 8-5640] Port 'busy_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'channel_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'eos_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'ot_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'vccaux_alarm_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'vccint_alarm_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'user_temp_alarm_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+WARNING: [Synth 8-5640] Port 'alarm_out' is missing in component declaration [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:17]
+INFO: [Synth 8-3491] module 'xadc_wiz_0' declared at 'C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.runs/synth_1/.Xil/Vivado-119056-Nitro_14/realtime/xadc_wiz_0_stub.vhdl:6' bound to instance 'XADC_inst' of component 'xadc_wiz_0' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:42]
+INFO: [Synth 8-638] synthesizing module 'xadc_wiz_0' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.runs/synth_1/.Xil/Vivado-119056-Nitro_14/realtime/xadc_wiz_0_stub.vhdl:35]
+INFO: [Synth 8-256] done synthesizing module 'adc' (0#1) [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/adc.vhd:14]
+INFO: [Synth 8-638] synthesizing module 'calculations' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/calculations.vhd:20]
+INFO: [Synth 8-256] done synthesizing module 'calculations' (0#1) [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/calculations.vhd:20]
+INFO: [Synth 8-638] synthesizing module 'uart' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/uart.vhd:21]
+INFO: [Synth 8-256] done synthesizing module 'uart' (0#1) [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/uart.vhd:21]
+INFO: [Synth 8-638] synthesizing module 'oled' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/oled.vhd:23]
+	Parameter CLK_HZ bound to: 12000000 - type: integer 
+	Parameter I2C_ADDR bound to: 7'b0111100 
+	Parameter COL_OFFSET bound to: 0 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'oled' (0#1) [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/oled.vhd:23]
+INFO: [Synth 8-638] synthesizing module 'error_identification' [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/error_identification.vhd:12]
+INFO: [Synth 8-256] done synthesizing module 'error_identification' (0#1) [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/error_identification.vhd:12]
+INFO: [Synth 8-256] done synthesizing module 'top' (0#1) [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/sources_1/imports/sources_1/top.vhd:18]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1532.465 ; gain = 748.711
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1532.465 ; gain = 748.711
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1532.465 ; gain = 748.711
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1532.465 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.gen/sources_1/ip/xadc_wiz_0/xadc_wiz_0/xadc_wiz_0_in_context.xdc] for cell 'ADC_inst/XADC_inst'
+Finished Parsing XDC File [c:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.gen/sources_1/ip/xadc_wiz_0/xadc_wiz_0/xadc_wiz_0_in_context.xdc] for cell 'ADC_inst/XADC_inst'
+Parsing XDC File [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/CmodA7.xdc]
+Finished Parsing XDC File [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/CmodA7.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/CmodA7.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Sourcing Tcl File [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl]
+CRITICAL WARNING: [Common 17-1548] Command failed: wrong # args: should be "set_div_mcp src dst"
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:23]
+CRITICAL WARNING: [Common 17-1548] Command failed: wrong # args: should be "set_div_mcp src dst"
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:24]
+CRITICAL WARNING: [Common 17-1548] Command failed: Missing registers: max_squared -> crest_value
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:27]
+CRITICAL WARNING: [Common 17-1548] Command failed: Missing registers: variance_value -> crest_value
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:28]
+CRITICAL WARNING: [Common 17-1548] Command failed: wrong # args: should be "set_div_mcp src dst"
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:30]
+CRITICAL WARNING: [Common 17-1548] Command failed: wrong # args: should be "set_div_mcp src dst"
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:31]
+CRITICAL WARNING: [Common 17-1548] Command failed: Missing registers: moment4 -> kurtosis_value
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:34]
+CRITICAL WARNING: [Common 17-1548] Command failed: Missing registers: variance_squared -> kurtosis_value
+ [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl:35]
+Finished Sourcing Tcl File [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.srcs/constrs_1/imports/imports/multicycle.tcl]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1605.312 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1606.934 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1606.934 ; gain = 823.180
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1606.934 ; gain = 823.180
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1606.934 ; gain = 823.180
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart'
+INFO: [Synth 8-802] inferred FSM for state register 'eng_reg' in module 'oled'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+                    idle |                               00 |                               00
+               load_byte |                               01 |                               01
+               send_byte |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'uart'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 |                               00
+                 iSTATE2 |                               01 |                               01
+                 iSTATE1 |                               10 |                               10
+                 iSTATE0 |                               11 |                               11
+*
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'eng_reg' using encoding 'sequential' in module 'oled'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 1606.934 ; gain = 823.180
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input  128 Bit       Adders := 1     
+	   2 Input   83 Bit       Adders := 1     
+	   2 Input   81 Bit       Adders := 1     
+	   3 Input   80 Bit       Adders := 2     
+	   2 Input   80 Bit       Adders := 1     
+	   2 Input   65 Bit       Adders := 3     
+	   2 Input   59 Bit       Adders := 1     
+	   2 Input   57 Bit       Adders := 1     
+	   2 Input   43 Bit       Adders := 1     
+	   2 Input   41 Bit       Adders := 1     
+	   2 Input   40 Bit       Adders := 1     
+	   2 Input   33 Bit       Adders := 2     
+	   2 Input   31 Bit       Adders := 1     
+	   2 Input   30 Bit       Adders := 1     
+	   2 Input   28 Bit       Adders := 1     
+	   2 Input   22 Bit       Adders := 2     
+	   3 Input   22 Bit       Adders := 1     
+	   2 Input   21 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 1     
+	   3 Input   13 Bit       Adders := 1     
+	   2 Input   12 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 4     
+	   2 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	              164 Bit    Registers := 1     
+	               80 Bit    Registers := 1     
+	               64 Bit    Registers := 2     
+	               56 Bit    Registers := 1     
+	               40 Bit    Registers := 3     
+	               32 Bit    Registers := 1     
+	               30 Bit    Registers := 1     
+	               28 Bit    Registers := 1     
+	               21 Bit    Registers := 2     
+	               20 Bit    Registers := 1     
+	               18 Bit    Registers := 4     
+	               12 Bit    Registers := 3     
+	               10 Bit    Registers := 1     
+	                8 Bit    Registers := 4     
+	                7 Bit    Registers := 2     
+	                6 Bit    Registers := 4     
+	                5 Bit    Registers := 3     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 7     
++---RAMs : 
+	             468K Bit	(40000 X 12 bit)          RAMs := 1     
++---ROMs : 
+	                    ROMs := 1     
++---Muxes : 
+	   4 Input  164 Bit        Muxes := 1     
+	   2 Input  128 Bit        Muxes := 1     
+	   2 Input   96 Bit        Muxes := 1     
+	  12 Input   80 Bit        Muxes := 1     
+	   2 Input   80 Bit        Muxes := 2     
+	   2 Input   72 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 9     
+	  12 Input   64 Bit        Muxes := 1     
+	   2 Input   56 Bit        Muxes := 2     
+	  12 Input   56 Bit        Muxes := 1     
+	   2 Input   44 Bit        Muxes := 1     
+	  12 Input   40 Bit        Muxes := 2     
+	   2 Input   40 Bit        Muxes := 4     
+	   2 Input   32 Bit        Muxes := 6     
+	  12 Input   30 Bit        Muxes := 1     
+	  12 Input   28 Bit        Muxes := 1     
+	   2 Input   21 Bit        Muxes := 13    
+	   2 Input   20 Bit        Muxes := 4     
+	  12 Input   16 Bit        Muxes := 1     
+	  12 Input   12 Bit        Muxes := 1     
+	   3 Input   12 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 1     
+	   4 Input   10 Bit        Muxes := 1     
+	  18 Input    8 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 2     
+	   4 Input    7 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 1     
+	  18 Input    5 Bit        Muxes := 1     
+	  12 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 4     
+	   4 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 3     
+	  20 Input    3 Bit        Muxes := 1     
+	   6 Input    3 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 5     
+	   2 Input    1 Bit        Muxes := 27    
+	  12 Input    1 Bit        Muxes := 15    
+	   4 Input    1 Bit        Muxes := 24    
+	   3 Input    1 Bit        Muxes := 5     
+	  18 Input    1 Bit        Muxes := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP arg, operation Mode is: A*B.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: A*B.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: A*B.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: A*B.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP diff_squared, operation Mode is: A*B.
+DSP Report: operator diff_squared is absorbed into DSP diff_squared.
+DSP Report: Generating DSP arg, operation Mode is: A2*B2.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: A2*B2.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: A2*B2.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: Generating DSP arg, operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: register arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+DSP Report: operator arg is absorbed into DSP arg.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:58 ; elapsed = 00:01:02 . Memory (MB): peak = 1664.133 ; gain = 880.379
+---------------------------------------------------------------------------------
+ Sort Area is calculations__GB6 arg_e : 0 0 : 3382 6779 : Used 1 time 0
+ Sort Area is calculations__GB6 arg_e : 0 1 : 3397 6779 : Used 1 time 0
+ Sort Area is calculations__GB5 arg_5 : 0 0 : 3340 6695 : Used 1 time 0
+ Sort Area is calculations__GB5 arg_5 : 0 1 : 3355 6695 : Used 1 time 0
+ Sort Area is calculations__GB6 arg_b : 0 0 : 2737 6134 : Used 1 time 0
+ Sort Area is calculations__GB6 arg_b : 0 1 : 3397 6134 : Used 1 time 0
+ Sort Area is calculations__GB5 arg_2 : 0 0 : 2701 6056 : Used 1 time 0
+ Sort Area is calculations__GB5 arg_2 : 0 1 : 3355 6056 : Used 1 time 0
+ Sort Area is calculations__GB5 arg_0 : 0 0 : 2982 2982 : Used 1 time 0
+ Sort Area is calculations__GB6 diff_squared_9 : 0 0 : 1267 1267 : Used 1 time 0
+ Sort Area is calculations__GB6 arg_10 : 0 0 : 1057 1057 : Used 1 time 0
+ Sort Area is calculations__GB5 arg_7 : 0 0 : 1026 1026 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++------------+------------------------+---------------+----------------+
+|Module Name | RTL Object             | Depth x Width | Implemented As | 
++------------+------------------------+---------------+----------------+
+|oled        | cmd                    | 32x2          | LUT            | 
+|oled        | INIT_CMDS[0]           | 32x8          | LUT            | 
+|top         | OLED_inst/cmd          | 32x2          | LUT            | 
+|top         | OLED_inst/INIT_CMDS[0] | 32x8          | LUT            | 
++------------+------------------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|top         | adc_buffer_reg | 39 K x 12(READ_FIRST)  | W |   | 39 K x 12(WRITE_FIRST) |   | R | Port A and B     | 0      | 24     | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name  | DSP Mapping      | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|calculations | A*B              | 21     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B              | 24     | 7      | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B              | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | (PCIN>>17)+A*B   | 24     | 18     | -      | -      | 46     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B              | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | (PCIN>>17)+A*B   | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B              | 13     | 13     | -      | -      | 26     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|top          | A2*B2            | 24     | 7      | -      | -      | 29     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | (PCIN>>17)+A2*B2 | 24     | 18     | -      | -      | 46     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | A2*B2            | 18     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | (PCIN>>17)+A2*B2 | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
++-------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:10 ; elapsed = 00:01:14 . Memory (MB): peak = 1815.840 ; gain = 1032.086
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:17 ; elapsed = 00:02:24 . Memory (MB): peak = 1961.891 ; gain = 1178.137
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|top         | adc_buffer_reg | 39 K x 12(READ_FIRST)  | W |   | 39 K x 12(WRITE_FIRST) |   | R | Port A and B     | 0      | 24     | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_9 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_10 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance Calculations_inst/adc_buffer_reg_1_11 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance OLED_inst/rom_data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:35 ; elapsed = 00:02:44 . Memory (MB): peak = 2003.613 ; gain = 1219.859
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:43 ; elapsed = 00:02:53 . Memory (MB): peak = 2160.828 ; gain = 1377.074
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:43 ; elapsed = 00:02:53 . Memory (MB): peak = 2160.828 ; gain = 1377.074
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:46 ; elapsed = 00:02:56 . Memory (MB): peak = 2160.828 ; gain = 1377.074
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:46 ; elapsed = 00:02:56 . Memory (MB): peak = 2160.828 ; gain = 1377.074
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:47 ; elapsed = 00:02:57 . Memory (MB): peak = 2179.395 ; gain = 1395.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:47 ; elapsed = 00:02:57 . Memory (MB): peak = 2179.395 ; gain = 1395.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name  | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|calculations | A*B            | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B            | 23     | 6      | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B            | 23     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | PCIN>>17+A*B   | 23     | 17     | -      | -      | 46     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B            | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | PCIN>>17+A*B   | 23     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|calculations | A*B            | 30     | 18     | -      | -      | 26     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|top          | A'*B'          | 23     | 6      | -      | -      | 29     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | A'*B'          | 23     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | PCIN>>17+A'*B' | 23     | 17     | -      | -      | 46     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | A'*B'          | 17     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|top          | PCIN>>17+A'*B' | 23     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++------+--------------+----------+
+|      |BlackBox name |Instances |
++------+--------------+----------+
+|1     |xadc_wiz_0    |         1|
++------+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |xadc_wiz_0_bbox |     1|
+|2     |BUFG            |     1|
+|3     |CARRY4          |  4720|
+|4     |DSP48E1         |    12|
+|6     |LUT1            |   288|
+|7     |LUT2            |  2273|
+|8     |LUT3            | 14551|
+|9     |LUT4            |  2893|
+|10    |LUT5            |   729|
+|11    |LUT6            |  1273|
+|12    |RAMB36E1        |    25|
+|15    |FDRE            |   840|
+|16    |FDSE            |   108|
+|17    |IBUF            |     3|
+|18    |OBUF            |     1|
+|19    |OBUFT           |     2|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:47 ; elapsed = 00:02:57 . Memory (MB): peak = 2179.395 ; gain = 1395.641
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:27 ; elapsed = 00:02:54 . Memory (MB): peak = 2179.395 ; gain = 1321.172
+Synthesis Optimization Complete : Time (s): cpu = 00:02:47 ; elapsed = 00:02:57 . Memory (MB): peak = 2179.395 ; gain = 1395.641
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.475 . Memory (MB): peak = 2188.566 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 4757 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'top' is not ideal for floorplanning, since the cellview 'calculations' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 2195.449 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: a1e07595
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+48 Infos, 9 Warnings, 8 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:03:01 ; elapsed = 00:03:16 . Memory (MB): peak = 2195.449 ; gain = 1592.887
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.134 . Memory (MB): peak = 2195.449 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.runs/synth_1/top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file top_utilization_synth.rpt -pb top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 10:37:30 2026...
