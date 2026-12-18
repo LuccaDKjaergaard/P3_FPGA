@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Wed Dec 16 10:51:26 2026
+| Date             : Wed Dec 16 17:30:17 2026
 | Host             : Nitro_14 running 64-bit major release  (build 9200)
 | Command          : report_power -file top_power_routed.rpt -pb top_power_summary_routed.pb -rpx top_power_routed.rpx
 | Design           : top
@@ -52,13 +52,13 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.001 |        3 |       --- |             --- |
-| Slice Logic    |     0.025 |    27719 |       --- |             --- |
-|   LUT as Logic |     0.021 |    18855 |     20800 |           90.65 |
+| Clocks         |    <0.001 |        3 |       --- |             --- |
+| Slice Logic    |     0.027 |    27707 |       --- |             --- |
+|   LUT as Logic |     0.022 |    18818 |     20800 |           90.47 |
 |   CARRY4       |     0.004 |     4720 |      8150 |           57.91 |
 |   Register     |    <0.001 |      949 |     41600 |            2.28 |
 |   Others       |     0.000 |       16 |       --- |             --- |
-| Signals        |     0.029 |    26818 |       --- |             --- |
+| Signals        |     0.028 |    26778 |       --- |             --- |
 | Block RAM      |     0.002 |       25 |        50 |           50.00 |
 | DSPs           |     0.001 |       12 |        90 |           13.33 |
 | I/O            |    <0.001 |        6 |       106 |            5.66 |
