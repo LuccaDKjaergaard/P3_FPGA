@@ -341,11 +341,11 @@ begin
                                     st <= ST_PG_B0;
                                     
                                 when ST_PG_B0 =>
-                                    issue(CMD_BYTE, std_logic_vector(to_unsigned(16#B0# + page, 8)));
+                                    issue(CMD_BYTE, STD_LOGIC_VECTOR(to_unsigned(16#B0# + page, 8)));
                                     st <= ST_PG_LO;
                                     
                                 when ST_PG_LO =>
-                                    issue(CMD_BYTE, std_logic_vector(to_unsigned(COL_OFFSET mod 16, 8)));
+                                    issue(CMD_BYTE, STD_LOGIC_VECTOR(to_unsigned(COL_OFFSET mod 16, 8)));
                                     st <= ST_PG_HI;
                                     
                                 when ST_PG_HI =>

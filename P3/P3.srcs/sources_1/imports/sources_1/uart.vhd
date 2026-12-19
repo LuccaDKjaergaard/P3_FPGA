@@ -73,11 +73,11 @@ begin
                         data_buffer <= -- load calculated results and fault type
                             -- slv = standard_logic_vector
                             -- 32 bit sent as 8 nibbles (4 bit):
-                            std_logic_vector(resize(unsigned(to_slv(mean_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(variance_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(crest2_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(msd_value)), 32)) &
-                            std_logic_vector(resize(unsigned(to_slv(kurtosis_value)), 32)) & 
+                            STD_LOGIC_VECTOR(resize(unsigned(to_slv(mean_value)), 32)) &
+                            STD_LOGIC_VECTOR(resize(unsigned(to_slv(variance_value)), 32)) &
+                            STD_LOGIC_VECTOR(resize(unsigned(to_slv(crest2_value)), 32)) &
+                            STD_LOGIC_VECTOR(resize(unsigned(to_slv(msd_value)), 32)) &
+                            STD_LOGIC_VECTOR(resize(unsigned(to_slv(kurtosis_value)), 32)) & 
                             ('0' & fault_type); -- 4 bit
 
                         state <= LOAD_BYTE; -- next state
