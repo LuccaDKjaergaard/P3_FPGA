@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-// Date        : Wed Dec 16 10:33:52 2026
+// Date        : Sat Dec 19 16:15:08 2026
 // Host        : Nitro_14 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/ldybt/Documents/GitHub/P3_FPGA/P3/P3.gen/sources_1/ip/xadc_wiz_0/xadc_wiz_0_sim_netlist.v
